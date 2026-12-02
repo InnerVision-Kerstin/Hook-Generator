@@ -164,19 +164,29 @@ const F=["titel","szene","gefuehl","fuehlte","zahl","jahr","glaube","tun","liste
 const BASE=[
 {s:0,titel:"Am Abend leer",glaube:"müde sein gehört halt dazu",tun:"jeden Tag funktioniert",liste:"Müdigkeit",me:"sich selbst ganz hinten anstellt",sa:"Ich bin einfach nur müde.",gefuehl:"Leer",erk:"dass ich am Abend leer war, obwohl ich nichts Großes gemacht habe",fr:"Früher dachte ich, müde sein gehört halt dazu.",he:"Heute weiß ich, ich hab mich für alle anderen verbraucht.",ko:"mach noch schnell",ba:"setz dich hin"},
 {s:0,titel:"Ja sagen, Nein meinen",glaube:"ein Nein ist unhöflich",tun:"Ja gesagt, obwohl ich Nein gemeint habe",liste:"Nein sagen",me:"nicht Nein sagen kann",sa:"Ich kann halt schlecht Nein sagen.",erk:"dass jedes falsche Ja ein Nein zu mir war",fr:"Früher hab ich zu allem Ja gesagt, damit alle zufrieden sind.",he:"Heute frag ich mich zuerst, ob ich das wirklich will.",ko:"sag Ja, sonst bist du unhöflich",ba:"nein"},
-{s:1,titel:"Panik in der Kirche",szene:"Ich bin bei der Erstkommunion meiner Tochter in der Kirche gesessen und habe keine Luft mehr gekriegt",gefuehl:"Panik"},
-{s:1,titel:"Rabenmutter",szene:"Mein Mann hat in der Nacht das Baby gefüttert",gefuehl:"Rabenmutter",fuehlte:"wie eine Rabenmutter"},
-{s:1,titel:"14 Mal übersiedelt",zahl:"14 Mal übersiedelt",gefuehl:"Davonlaufen"},
+{s:1,titel:"Panik in der Kirche",liste:"Panik",szene:"Ich bin bei der Erstkommunion meiner Tochter in der Kirche gesessen und habe keine Luft mehr gekriegt",gefuehl:"Panik"},
+{s:1,titel:"Rabenmutter",liste:"das schlechte Gewissen als Mama",szene:"Mein Mann hat in der Nacht das Baby gefüttert",gefuehl:"Rabenmutter",fuehlte:"wie eine Rabenmutter"},
+{s:1,titel:"14 Mal übersiedelt",liste:"Neuanfänge",zahl:"14 Mal übersiedelt",gefuehl:"Davonlaufen"},
 {s:1,titel:"Ohne Matura in der Bank",zahl:"19 Jahre in der Bank",szene:"Ich war die Einzige ohne Matura im ganzen Turnus",glaube:"ich muss mehr leisten als die anderen",tun:"mir beweisen wollen, dass ich auch ohne Matura gut genug bin",liste:"Selbstwert",me:"sich ständig beweisen will",erk:"dass ich niemandem etwas beweisen muss",fr:"Früher hab ich doppelt so viel gegeben wie die anderen.",he:"Heute weiß ich, mein Wert hängt an keinem Zeugnis.",ko:"streng dich mehr an",ba:"du bist genug"},
-{s:1,titel:"Die Maskenbildnerin",szene:"In der Berufsschule hätte ich Maskenbildnerin an der Oper werden können",glaube:"ich bin nicht kreativ",tun:"das gemacht, was vernünftig war",liste:"Kreativität",sa:"Ich bin halt nicht so kreativ.",erk:"dass ich dabei vergessen hatte, wie kreativ ich bin",he:"Heute lebe ich meine Kreativität in meinen Rechnern und Unterlagen aus.",ko:"lern was Gescheites",ba:"das bin ich"},
+{s:1,titel:"Die Maskenbildnerin",me:"ihre Kreativität weggesperrt hat",szene:"In der Berufsschule hätte ich Maskenbildnerin an der Oper werden können",glaube:"ich bin nicht kreativ",tun:"das gemacht, was vernünftig war",liste:"Kreativität",sa:"Ich bin halt nicht so kreativ.",erk:"dass ich dabei vergessen hatte, wie kreativ ich bin",he:"Heute lebe ich meine Kreativität in meinen Rechnern und Unterlagen aus.",ko:"lern was Gescheites",ba:"das bin ich"},
 {s:2,titel:"Kaffee und Nervensystem",glaube:"Kaffee gibt mir Energie",tun:"mich mit Kaffee durch den Tag geschoben",liste:"Kaffee und Nervensystem",me:"nur noch mit Kaffee funktioniert",sa:"Ohne Kaffee geht bei mir gar nichts.",erk:"dass mein Nervensystem dabei nie zur Ruhe kam",fr:"Früher dachte ich, Kaffee gibt mir Energie.",he:"Heute weiß ich, er hat sie mir nur geborgt."},
 {s:2,titel:"Projektorinnen sind schneller müde",glaube:"ich bin einfach zu schwach",tun:"versucht, mit allen mitzuhalten",liste:"Energie als Projektorin",me:"ständig über ihre Grenze geht",sa:"Warum schaffen die anderen das und ich nicht?",erk:"dass ich als Projektorin einfach weniger Dauerkraft habe",fr:"Früher dachte ich, ich bin zu schwach.",he:"Heute weiß ich, ich bin einfach anders gebaut.",ko:"die anderen schaffen das auch",ba:"leg dich hin"},
 {s:3,titel:"Meine Katzen machen Pause",glaube:"eine Pause muss man sich verdienen",tun:"mir Pausen erst verdienen wollen",liste:"Pausen",me:"sich keine Pause erlaubt",sa:"Ich setz mich erst hin, wenn alles erledigt ist.",erk:"dass meine Katzen das viel besser können als ich",he:"Heute schau ich mir das bei meinen Katzen ab.",ko:"zuerst die Arbeit",ba:"mach es wie die Katze"},
 {s:3,titel:"Mein Kopf hat 47 Pläne",zahl:"47 Pläne vor dem Frühstück",glaube:"ich muss jede Idee sofort umsetzen",liste:"zu viele Ideen",me:"sich in zu vielen Ideen verliert",sa:"Ich fang so viel an und bring nichts fertig.",erk:"dass mein Kopf Ideen liebt, aber mein Körper Tempo braucht",fr:"Früher hab ich zehn Projekte gleichzeitig angefangen.",he:"Heute schreib ich die Ideen auf und mach eine nach der anderen.",ko:"das auch noch",ba:"eins reicht"},
 {s:4,titel:"Selbsthilfekoffer",glaube:"ich muss mich einfach zusammenreißen",tun:"an leeren Tagen nicht gewusst, was mir jetzt hilft",liste:"leere Akkus",me:"keinen Akku mehr hat",sa:"Ich weiß, was mir guttun würde, aber ich mach es nicht.",erk:"dass es ein paar einfache Dinge braucht, die man griffbereit hat",he:"Heute hab ich meinen Selbsthilfekoffer.",ko:"reiß dich zusammen",ba:"du brauchst jetzt was für dich"},
-{s:4,titel:"Kompass zurück zu dir",glaube:"ich muss sofort alles lösen",tun:"nicht gewusst, wie es weitergehen soll",liste:"Neuanfänge",me:"gerade gar nicht mehr weiterweiß",sa:"Ich weiß nicht mehr, wie es weitergehen soll.",erk:"dass der erste Schritt kleiner sein darf, als ich dachte",fr:"Früher dachte ich, ich muss sofort alles lösen.",he:"Heute weiß ich, ein Schritt am Tag reicht.",ko:"du musst jetzt alles ändern",ba:"fang klein an"}
+{s:4,titel:"Kompass zurück zu dir",glaube:"ich muss sofort alles lösen",tun:"nicht gewusst, wie es weitergehen soll",liste:"Neuanfänge",me:"gerade gar nicht mehr weiterweiß",sa:"Ich weiß nicht mehr, wie es weitergehen soll.",erk:"dass der erste Schritt kleiner sein darf, als ich dachte",fr:"Früher dachte ich, ich muss sofort alles lösen.",he:"Heute weiß ich, ein Schritt am Tag reicht.",ko:"du musst jetzt alles ändern",ba:"fang klein an"},
+{s:1,titel:"Mein Umfeld angeschaut",szene:"Ich habe mir angeschaut, mit welchen Menschen ich mich umgebe, was die reden, was die schauen und was die hören",gefuehl:"Klarheit",glaube:"mein Umfeld hat mit mir nichts zu tun",liste:"mein Umfeld",me:"sich mit Menschen umgibt, die ihr nicht guttun",erk:"dass ich so werde wie die Menschen, mit denen ich mich umgebe",fr:"Früher hab ich nie darauf geschaut, wer und was mich umgibt.",he:"Heute höre ich Musik mit positiven Texten und Menschen, die Visionen haben."},
+{s:1,titel:"Kein Opfer mehr",liste:"Selbstverantwortung",me:"ihr Leben noch fremdbestimmt lebt",jahr:"2021",szene:"Ich habe mich zur Kinesiologie Ausbildung angemeldet",gefuehl:"Selbstbestimmt",glaube:"mein Leben passiert mir einfach",sa:"Ich kann eh nichts machen.",erk:"dass sich bis dahin alles fremdbestimmt angefühlt hat",fr:"Früher hat sich alles fremdbestimmt angefühlt.",he:"Heute bestimme ich, wie es weitergeht. Alles, was vorher war, war vorher."},
+{s:1,titel:"Der letzte Arbeitstag",liste:"Burnout",me:"gerade auf ein Burnout zusteuert",jahr:"Februar 2020",zahl:"Das dritte Burnout",szene:"Ich habe gemerkt, dass ich ins dritte Burnout rutsche",gefuehl:"Versagensangst",sa:"Ich will das einfach nicht mehr.",tun:"weitergemacht, obwohl ich nicht mehr wollte",erk:"dass ich das einfach nicht mehr will"},
+{s:0,titel:"Tablette und weiter",szene:"Ich habe eine Tablette genommen und einfach weitergemacht",gefuehl:"Funktionieren",glaube:"mit einer Tablette geht es schon weiter",tun:"Tabletten genommen und weitergemacht",me:"ständig über ihre Grenzen geht",liste:"Grenzen",erk:"dass mein Körper mir die ganze Zeit etwas sagen wollte",fr:"Früher hab ich ständig Tabletten genommen und bin über meine Grenzen gegangen.",he:"Heute höre ich auf meinen Körper und nehme mir meine Pausen."},
+{s:0,titel:"Bleibt zu Hause",liste:"Kranksein und Pausen",me:"auch krank noch weitermacht",szene:"Ich habe zu meinen Kindern gesagt, nehmt einen Fiebersaft, dann geht es weiter",gefuehl:"Vorbild",sa:"Nimm halt einen Fiebersaft, dann geht es weiter.",erk:"dass ich mit meinem Weitermachen auch meine Kinder geprägt habe",fr:"Früher hab ich von meinen Kindern verlangt, dass sie weitermachen.",he:"Heute sage ich, bleibt zu Hause, kuriert euch aus und nehmt euch eure Pausen."},
+{s:3,titel:"Omas saubere Unterwäsche",me:"ständig daran denkt, was die anderen sagen",szene:"Meine Oma hat immer gesagt, zieh saubere Unterwäsche an, falls du einmal die Rettung brauchst",gefuehl:"Was sagen die Leute",glaube:"das Wichtigste ist, was die Leute denken",liste:"was die Leute sagen",sa:"Was sagen denn die Leute?",erk:"wie sehr meine Oma darauf geprägt war, was die anderen sagen, obwohl sie so eine starke Frau war"},
+{s:2,titel:"5 Bücher, die mich verändert haben",me:"die Signale ihres Körpers überhört",zahl:"5 Bücher, die mein Leben verändert haben",liste:"Körper und Seele",erk:"dass die Symptome meines Körpers zeigen, was meine Seele braucht",he:"Heute weiß ich, wenn mein Körper sich meldet, lebe ich gerade nicht mein Leben."},
+{s:1,titel:"Mein tiefster Punkt",szene:"Ich wollte mich in die Psychiatrie einweisen lassen, weil ich geglaubt habe, ich kann nicht mehr",gefuehl:"Am Ende",sa:"Ich kann nicht mehr."},
+{s:1,titel:"Die Scheidung",szene:"Mein Mann und ich haben uns scheiden lassen. Später haben wir wieder geheiratet",gefuehl:"Versagerin",fuehlte:"wie die Urversagerin",glaube:"wer keine Ehe halten kann, ist eine Versagerin",liste:"Scheitern",erk:"dass ich das Urteil über meine Mama auf mich selbst übertragen habe"}
 ];
 const dot=x=>/[.!?]$/.test(x)?x:x+".";
+const jl=x=>{const m=x.match(/^(mich|mir|uns)\s+(.*)$/);return m?`${m[1]} jahrelang ${m[2]}`:`jahrelang ${x}`};
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const M=[
 {n:"Moment und Gefühlswort",need:["szene","gefuehl"],f:t=>({m:dot(t.szene),u:dot(cap(t.gefuehl))})},
@@ -186,14 +196,20 @@ const M=[
 {n:"Zahl",need:["zahl"],f:t=>({m:`${dot(cap(t.zahl))} Und was ich erst ganz am Ende verstanden habe.`,u:t.gefuehl?dot(cap(t.gefuehl)):""})},
 {n:"Gefühlswort zuerst",need:["gefuehl"],f:t=>({m:dot(cap(t.gefuehl)),u:"Das Wort, das ich lange nicht aussprechen konnte."})},
 {n:"Bis zu diesem einen Tag",need:["glaube"],f:t=>({m:`Ich dachte immer, ${t.glaube}. Bis zu diesem einen Tag.`,u:""})},
-{n:"Was dann passiert ist",need:["tun"],f:t=>({m:`Ich habe jahrelang ${t.tun}. Was dann passiert ist, hätte ich nie gedacht.`,u:""})},
+{n:"Was dann passiert ist",need:["tun"],f:t=>({m:`Ich habe ${jl(t.tun)}. Was dann passiert ist, hätte ich nie gedacht.`,u:""})},
 {n:"Keiner hat es gemerkt",need:["tun"],f:t=>({m:`Ich habe ${t.tun}. Und keiner hat es gemerkt.`,u:""})},
-{n:"3 Dinge",need:["liste"],f:t=>({m:`3 Dinge, die ich über ${t.liste} gern früher gewusst hätte.`,u:""})},
+{n:"3 Dinge gern früher gewusst",need:["liste"],f:t=>({m:`3 Dinge, die ich über ${t.liste} gern früher gewusst hätte.`,u:""})},
+{n:"3 Fehler jahrelang",need:["liste"],f:t=>({m:`3 Fehler, die ich bei ${t.liste} jahrelang gemacht habe.`,u:""})},
+{n:"3 Dinge heute anders",need:["liste"],f:t=>({m:`3 Dinge, die ich heute bei ${t.liste} anders mache.`,u:""})},
+{n:"Die größten Irrtümer",need:["liste"],f:t=>({m:`Die 3 größten Irrtümer über ${t.liste}. Nummer 2 hab ich selbst jahrelang geglaubt.`,u:""})},
+{n:"3 Fragen an mich",need:["liste"],f:t=>({m:`3 Fragen, die ich mir heute bei ${t.liste} stelle.`,u:""})},
+{n:"In 3 Sätzen",need:["liste"],f:t=>({m:`Was ich über ${t.liste} gelernt habe, in 3 Sätzen.`,u:""})},
+{n:"5 Anzeichen",need:["me"],f:t=>({m:`5 Anzeichen, an denen ich merke, dass jemand ${t.me}.`,u:""})},
 {n:"Nach 10 Minuten",need:["me"],f:t=>({m:`Woran ich nach 10 Minuten merke, dass jemand ${t.me}.`,u:""})},
 {n:"Den Satz kenn ich selbst",need:["sa"],f:t=>({m:`„${t.sa}“`,u:"Den Satz hab ich selbst jahrelang gesagt."})}
 ];
 const SCH=[
-{need:["tun","erk"],f:t=>`Ich habe jahrelang ${t.tun}, bis ich gemerkt habe, ${t.erk}.`},
+{need:["tun","erk"],f:t=>`Ich habe ${jl(t.tun)}, bis ich gemerkt habe, ${t.erk}.`},
 {need:["fr","he"],f:t=>`${dot(t.fr)} ${dot(t.he)}`},
 {need:["he"],f:t=>dot(t.he)},
 {need:["erk"],f:t=>`Ich habe lange gebraucht, um zu merken, ${t.erk}.`},
@@ -216,6 +232,10 @@ const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 let themen=load("hg2_themen",null)||JSON.parse(JSON.stringify(BASE));
+{const seen=new Set(load("hg2_seen",null)||themen.map(t=>t.titel));let add=false;
+ BASE.forEach(b=>{if(!seen.has(b.titel)){themen.push(JSON.parse(JSON.stringify(b)));seen.add(b.titel);add=true}});
+ themen.forEach(t=>{const b=BASE.find(x=>x.titel===t.titel);if(b)for(const k in b)if(!(k in t)){t[k]=b[k];add=true}});
+ save("hg2_seen",[...seen]);if(add)save("hg2_themen",themen);}
 let vorrat=load("hg_vorrat",[]);
 let st={s:0,t:0,m:null,cta:0,kws:new Set([0,1,2]),hook:{m:"",u:""},sch:"",edit:-1};
 const has=(t,k)=>t[k]&&String(t[k]).trim();
