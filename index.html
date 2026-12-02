@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Hook Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, ruhig, nahbar, wie ein Notizbuch am Küchentisch
+   IDEA ein Rezeptkärtchen Kasten, Thema ziehen, Muster drauf, Hook raus
+   PICTURE die große Hook Karte, live, oben
+   COLOUR Salbeigrün, warmes Leinen, Erdbraun als Akzent
+   TYPE Lora für Hooks, Inter für alles andere; LAYOUT eine ruhige Spalte */
+:root{color-scheme:light dark;--bg:light-dark(#f4f0e8,#171a15);--card:light-dark(#fffdf8,#20251e);--ink:light-dark(#2c3228,#ece8de);--soft:light-dark(#6b6f62,#a9ad9f);--sage:light-dark(#4f6248,#9db592);--sagebg:light-dark(#e6ebdf,#2a3326);--earth:light-dark(#8a6a4a,#d1aa82);--line:light-dark(#ddd7c9,#353b31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 60px}
+h1{font:600 clamp(30px,6vw,44px)/1.08 Lora,Georgia,serif;color:var(--sage);margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 22px}
+h2{font:600 22px/1.2 Lora,Georgia,serif;color:var(--sage);margin:34px 0 10px}
+.step{font-size:13px;font-weight:600;color:var(--earth);margin:18px 0 8px}
+.hero{background:var(--sage);color:#fff;border-radius:18px;padding:22px 22px 18px;box-shadow:0 10px 30px -14px rgba(40,50,35,.5)}
+.hero .meta{font-size:13px;opacity:.85;margin-bottom:8px}
+.hook{font:500 clamp(22px,4.6vw,30px)/1.3 Lora,Georgia,serif;min-height:2.6em;transition:opacity .25s}
+.hsub{font:600 clamp(26px,6vw,40px)/1.1 Lora,Georgia,serif;margin-top:10px;color:#f3e3cf;min-height:0}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.tips div{background:var(--sagebg);border-radius:12px;padding:10px 12px;font-size:14px}
+.tips b{display:block;color:var(--sage)}
+@media(max-width:600px){.tips{grid-template-columns:1fr}}
+.alt em{display:block;font-style:normal;font-weight:600;color:var(--earth);margin-top:4px}
+.hero .row{margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input,textarea{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--sage);background:var(--card);color:var(--sage);font-weight:600;cursor:pointer}
+.btn.main{background:var(--earth);border-color:var(--earth);color:#fff}
+.hero .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff}
+.hero .btn.main{background:#fff;color:var(--sage);border-color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid var(--earth);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--sage);background:var(--sagebg);color:var(--sage);font-weight:600}
+.chip small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.alts{display:grid;gap:8px}
+.alt{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--ink);font:500 17px/1.4 Lora,Georgia,serif}
+.alt span{font:600 12px/1.6 Inter,sans-serif;color:var(--earth);flex:none;width:22px}
+textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);color:var(--ink);line-height:1.5}
+input[type=text]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink)}
+select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink)}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+details{margin-top:12px}summary{cursor:pointer;color:var(--sage);font-weight:600;min-height:44px;display:flex;align-items:center}
+.vorrat li{list-style:none;border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.vorrat ul{padding:0;margin:0}
+.vorrat .t{flex:1;font:500 16px/1.4 Lora,Georgia,serif}
+.vorrat .t small{display:block;font:13px Inter,sans-serif;color:var(--soft)}
+.mini{min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--soft);cursor:pointer;font-size:14px}
+.note{font-size:13px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Mein Hook Generator</h1>
+  <p class="sub">Ein echter Moment, eine Zahl, ein Gefühlswort. Die Auflösung kommt erst im Post.</p>
+
+  <div class="hero" aria-live="polite">
+    <div class="meta" id="meta">Säule · Thema</div>
+    <div class="hook" id="hook"></div>
+    <div class="hsub" id="hsub"></div>
+    <div class="row">
+      <button class="btn main" id="neu">Neuer Hook</button>
+      <button class="btn" id="kopie">Kopieren</button>
+      <button class="btn" id="merken">In den Vorrat</button>
+    </div>
+  </div>
+
+  <div class="tips">
+    <div><b>Konkreter Moment</b>Wo warst du, was ist passiert? Kirche, Nacht, Bank.</div>
+    <div><b>Eine Zahl</b>Jahr, wie oft, wie lange. 14 Mal, 19 Jahre, 5 Bücher.</div>
+    <div><b>Ein Gefühlswort</b>Groß darunter. Panik. Rabenmutter. Leer.</div>
+    <div><b>Offen lassen</b>Die Erkenntnis kommt erst im Post, nie im Hook.</div>
+  </div>
+
+  <div class="step">1 · Säule</div>
+  <div class="chips" id="saeulen"></div>
+
+  <div class="step">2 · Thema</div>
+  <div class="chips" id="themen"></div>
+  <div class="row" style="margin-top:8px"><button class="mini" id="bearb">Thema bearbeiten</button><button class="mini" id="neuT">Neues Thema</button></div>
+
+  <div class="step">3 · Muster</div>
+  <div class="chips" id="muster"></div>
+
+  <h2>Alle Neugier Hooks für dieses Thema</h2>
+  <p class="note">Tipp auf einen Hook, dann landet er oben.</p>
+  <div class="alts" id="alts"></div>
+
+  <h2>Schluss Sätze</h2>
+  <p class="note">Das ist die Auflösung. Die gehört ans Ende vom Post oder auf die letzte Slide, nie an den Anfang. Tipp drauf, dann kommt sie ins Gerüst.</p>
+  <div class="alts" id="schluss"></div>
+
+  <h2>Mein Post Gerüst</h2>
+  <div class="step">Offene Tür am Ende</div>
+  <div class="chips" id="ctas"></div>
+  <div class="step">Keywords</div>
+  <div class="chips" id="kws"></div>
+  <div class="step">Zum Kopieren und Ausfüllen</div>
+  <textarea id="geruest" aria-label="Post Gerüst"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn main" id="kopieG">Gerüst kopieren</button></div>
+
+  <h2>Mein Vorrat</h2>
+  <div class="card vorrat"><ul id="vorrat"></ul><p class="note" id="leer">Noch leer. Speicher dir Hooks am Produktionstag, dann hast du sie an müden Tagen griffbereit.</p></div>
+
+  <h2 id="formTitel">Neues Thema</h2>
+  <div class="card" id="form">
+    <p class="note" style="margin-top:0">Fülle aus, was passt. Leere Felder werden übersprungen. Nur echte Momente, so wie du sie erzählst.</p>
+    <div class="grid2">
+      <div><label for="f_s">Säule</label><select id="f_s"></select></div>
+      <div><label for="f_titel">Thema in 3 bis 6 Worten</label><input type="text" id="f_titel" placeholder="Panik in der Kirche"></div>
+    </div>
+    <label for="f_szene">Der konkrete Moment, in einem Satz</label><input type="text" id="f_szene" placeholder="Ich bin bei der Erstkommunion meiner Tochter in der Kirche gesessen und habe keine Luft mehr gekriegt">
+    <div class="grid2">
+      <div><label for="f_gefuehl">Das Gefühlswort darunter</label><input type="text" id="f_gefuehl" placeholder="Panik"></div>
+      <div><label for="f_fuehlte">Ich habe mich gefühlt ...</label><input type="text" id="f_fuehlte" placeholder="wie eine Rabenmutter"></div>
+      <div><label for="f_zahl">Eine Zahl mit Inhalt</label><input type="text" id="f_zahl" placeholder="14 Mal übersiedelt"></div>
+      <div><label for="f_jahr">Jahr oder Monat</label><input type="text" id="f_jahr" placeholder="Mai 2014"></div>
+    </div>
+    <label for="f_glaube">Ich dachte immer, ...</label><input type="text" id="f_glaube" placeholder="müde sein gehört halt dazu">
+    <label for="f_tun">Ich habe jahrelang ...</label><input type="text" id="f_tun" placeholder="zu allem Ja gesagt">
+    <div class="grid2">
+      <div><label for="f_liste">3 Dinge, die ich über ... gern früher gewusst hätte</label><input type="text" id="f_liste" placeholder="Nein sagen"></div>
+      <div><label for="f_me">Woran ich merke, dass jemand ...</label><input type="text" id="f_me" placeholder="sich selbst hinten anstellt"></div>
+    </div>
+    <label for="f_sa">Der Satz, den ich selbst lange gesagt habe</label><input type="text" id="f_sa" placeholder="Ich bin einfach nur müde.">
+    <h3 class="step" style="margin-top:20px">Für die Schluss Sätze</h3>
+    <label for="f_erk">bis ich gemerkt habe, ...</label><input type="text" id="f_erk" placeholder="dass ich dabei mich selbst vergessen habe">
+    <div class="grid2">
+      <div><label for="f_fr">Früher ...</label><input type="text" id="f_fr" placeholder="Früher dachte ich, das gehört sich so."></div>
+      <div><label for="f_he">Heute ...</label><input type="text" id="f_he" placeholder="Heute weiß ich, ein Nein ist auch Liebe."></div>
+      <div><label for="f_ko">Mein Kopf sagte ...</label><input type="text" id="f_ko" placeholder="sei nicht so"></div>
+      <div><label for="f_ba">Mein Bauch sagte ...</label><input type="text" id="f_ba" placeholder="nein danke"></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn main" id="add">Thema speichern</button><button class="btn" id="abbr" style="display:none">Abbrechen</button><button class="mini" id="del" style="display:none">Thema löschen</button></div>
+  </div>
+
+  <details><summary>So nutze ich das am Produktionstag</summary>
+    <p>Nimm dir 2 Stunden. Geh deine Themen durch, tipp pro Thema auf Neuer Hook, bis einer sitzt, und leg ihn in den Vorrat. Dann wählst du einen Schluss Satz und eine offene Tür, kopierst das Gerüst und schreibst den Post fertig. Fertig ist fertig.</p>
+    <p class="note">Je mehr echte Momente, Zahlen und Gefühlswörter du bei deinen Themen einträgst, desto stärker werden die Hooks. Die Beispiele sind Vorschläge, passe alles an, was nicht genau stimmt. Deine Themen und dein Vorrat bleiben nur in diesem Browser gespeichert.</p>
+  </details>
+</div>
+<div class="toast" id="toast">Kopiert</div>
+
+<script>
+{
+const S=["Durchschauen","Mein Umweg","Wissen kurz","Alltag mit Augenzwinkern","Einladung"];
+const SINFO=["sie erkennt sich wieder","Vertrauen durch meinen Weg","zeigen, dass ich Expertin bin","Nähe und Humor","aus Lesen wird Fragen"];
+const F=["titel","szene","gefuehl","fuehlte","zahl","jahr","glaube","tun","liste","me","sa","erk","fr","he","ko","ba"];
+const BASE=[
+{s:0,titel:"Am Abend leer",glaube:"müde sein gehört halt dazu",tun:"jeden Tag funktioniert",liste:"Müdigkeit",me:"sich selbst ganz hinten anstellt",sa:"Ich bin einfach nur müde.",gefuehl:"Leer",erk:"dass ich am Abend leer war, obwohl ich nichts Großes gemacht habe",fr:"Früher dachte ich, müde sein gehört halt dazu.",he:"Heute weiß ich, ich hab mich für alle anderen verbraucht.",ko:"mach noch schnell",ba:"setz dich hin"},
+{s:0,titel:"Ja sagen, Nein meinen",glaube:"ein Nein ist unhöflich",tun:"Ja gesagt, obwohl ich Nein gemeint habe",liste:"Nein sagen",me:"nicht Nein sagen kann",sa:"Ich kann halt schlecht Nein sagen.",erk:"dass jedes falsche Ja ein Nein zu mir war",fr:"Früher hab ich zu allem Ja gesagt, damit alle zufrieden sind.",he:"Heute frag ich mich zuerst, ob ich das wirklich will.",ko:"sag Ja, sonst bist du unhöflich",ba:"nein"},
+{s:1,titel:"Panik in der Kirche",szene:"Ich bin bei der Erstkommunion meiner Tochter in der Kirche gesessen und habe keine Luft mehr gekriegt",gefuehl:"Panik"},
+{s:1,titel:"Rabenmutter",szene:"Mein Mann hat in der Nacht das Baby gefüttert",gefuehl:"Rabenmutter",fuehlte:"wie eine Rabenmutter"},
+{s:1,titel:"14 Mal übersiedelt",zahl:"14 Mal übersiedelt",gefuehl:"Davonlaufen"},
+{s:1,titel:"Ohne Matura in der Bank",zahl:"19 Jahre in der Bank",szene:"Ich war die Einzige ohne Matura im ganzen Turnus",glaube:"ich muss mehr leisten als die anderen",tun:"mir beweisen wollen, dass ich auch ohne Matura gut genug bin",liste:"Selbstwert",me:"sich ständig beweisen will",erk:"dass ich niemandem etwas beweisen muss",fr:"Früher hab ich doppelt so viel gegeben wie die anderen.",he:"Heute weiß ich, mein Wert hängt an keinem Zeugnis.",ko:"streng dich mehr an",ba:"du bist genug"},
+{s:1,titel:"Die Maskenbildnerin",szene:"In der Berufsschule hätte ich Maskenbildnerin an der Oper werden können",glaube:"ich bin nicht kreativ",tun:"das gemacht, was vernünftig war",liste:"Kreativität",sa:"Ich bin halt nicht so kreativ.",erk:"dass ich dabei vergessen hatte, wie kreativ ich bin",he:"Heute lebe ich meine Kreativität in meinen Rechnern und Unterlagen aus.",ko:"lern was Gescheites",ba:"das bin ich"},
+{s:2,titel:"Kaffee und Nervensystem",glaube:"Kaffee gibt mir Energie",tun:"mich mit Kaffee durch den Tag geschoben",liste:"Kaffee und Nervensystem",me:"nur noch mit Kaffee funktioniert",sa:"Ohne Kaffee geht bei mir gar nichts.",erk:"dass mein Nervensystem dabei nie zur Ruhe kam",fr:"Früher dachte ich, Kaffee gibt mir Energie.",he:"Heute weiß ich, er hat sie mir nur geborgt."},
+{s:2,titel:"Projektorinnen sind schneller müde",glaube:"ich bin einfach zu schwach",tun:"versucht, mit allen mitzuhalten",liste:"Energie als Projektorin",me:"ständig über ihre Grenze geht",sa:"Warum schaffen die anderen das und ich nicht?",erk:"dass ich als Projektorin einfach weniger Dauerkraft habe",fr:"Früher dachte ich, ich bin zu schwach.",he:"Heute weiß ich, ich bin einfach anders gebaut.",ko:"die anderen schaffen das auch",ba:"leg dich hin"},
+{s:3,titel:"Meine Katzen machen Pause",glaube:"eine Pause muss man sich verdienen",tun:"mir Pausen erst verdienen wollen",liste:"Pausen",me:"sich keine Pause erlaubt",sa:"Ich setz mich erst hin, wenn alles erledigt ist.",erk:"dass meine Katzen das viel besser können als ich",he:"Heute schau ich mir das bei meinen Katzen ab.",ko:"zuerst die Arbeit",ba:"mach es wie die Katze"},
+{s:3,titel:"Mein Kopf hat 47 Pläne",zahl:"47 Pläne vor dem Frühstück",glaube:"ich muss jede Idee sofort umsetzen",liste:"zu viele Ideen",me:"sich in zu vielen Ideen verliert",sa:"Ich fang so viel an und bring nichts fertig.",erk:"dass mein Kopf Ideen liebt, aber mein Körper Tempo braucht",fr:"Früher hab ich zehn Projekte gleichzeitig angefangen.",he:"Heute schreib ich die Ideen auf und mach eine nach der anderen.",ko:"das auch noch",ba:"eins reicht"},
+{s:4,titel:"Selbsthilfekoffer",glaube:"ich muss mich einfach zusammenreißen",tun:"an leeren Tagen nicht gewusst, was mir jetzt hilft",liste:"leere Akkus",me:"keinen Akku mehr hat",sa:"Ich weiß, was mir guttun würde, aber ich mach es nicht.",erk:"dass es ein paar einfache Dinge braucht, die man griffbereit hat",he:"Heute hab ich meinen Selbsthilfekoffer.",ko:"reiß dich zusammen",ba:"du brauchst jetzt was für dich"},
+{s:4,titel:"Kompass zurück zu dir",glaube:"ich muss sofort alles lösen",tun:"nicht gewusst, wie es weitergehen soll",liste:"Neuanfänge",me:"gerade gar nicht mehr weiterweiß",sa:"Ich weiß nicht mehr, wie es weitergehen soll.",erk:"dass der erste Schritt kleiner sein darf, als ich dachte",fr:"Früher dachte ich, ich muss sofort alles lösen.",he:"Heute weiß ich, ein Schritt am Tag reicht.",ko:"du musst jetzt alles ändern",ba:"fang klein an"}
+];
+const dot=x=>/[.!?]$/.test(x)?x:x+".";
+const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const M=[
+{n:"Moment und Gefühlswort",need:["szene","gefuehl"],f:t=>({m:dot(t.szene),u:dot(cap(t.gefuehl))})},
+{n:"Jahr und Moment",need:["jahr","szene"],f:t=>({m:`${t.jahr}. ${dot(t.szene)}`,u:t.gefuehl?dot(cap(t.gefuehl)):""})},
+{n:"Moment, das war erst der Anfang",need:["szene"],f:t=>({m:`${dot(t.szene)} Und das war erst der Anfang.`,u:""})},
+{n:"Ich habe mich gefühlt",need:["fuehlte","szene"],f:t=>({m:dot(t.szene),u:`Ich habe mich gefühlt ${dot(t.fuehlte)}`})},
+{n:"Zahl",need:["zahl"],f:t=>({m:`${dot(cap(t.zahl))} Und was ich erst ganz am Ende verstanden habe.`,u:t.gefuehl?dot(cap(t.gefuehl)):""})},
+{n:"Gefühlswort zuerst",need:["gefuehl"],f:t=>({m:dot(cap(t.gefuehl)),u:"Das Wort, das ich lange nicht aussprechen konnte."})},
+{n:"Bis zu diesem einen Tag",need:["glaube"],f:t=>({m:`Ich dachte immer, ${t.glaube}. Bis zu diesem einen Tag.`,u:""})},
+{n:"Was dann passiert ist",need:["tun"],f:t=>({m:`Ich habe jahrelang ${t.tun}. Was dann passiert ist, hätte ich nie gedacht.`,u:""})},
+{n:"Keiner hat es gemerkt",need:["tun"],f:t=>({m:`Ich habe ${t.tun}. Und keiner hat es gemerkt.`,u:""})},
+{n:"3 Dinge",need:["liste"],f:t=>({m:`3 Dinge, die ich über ${t.liste} gern früher gewusst hätte.`,u:""})},
+{n:"Nach 10 Minuten",need:["me"],f:t=>({m:`Woran ich nach 10 Minuten merke, dass jemand ${t.me}.`,u:""})},
+{n:"Den Satz kenn ich selbst",need:["sa"],f:t=>({m:`„${t.sa}“`,u:"Den Satz hab ich selbst jahrelang gesagt."})}
+];
+const SCH=[
+{need:["tun","erk"],f:t=>`Ich habe jahrelang ${t.tun}, bis ich gemerkt habe, ${t.erk}.`},
+{need:["fr","he"],f:t=>`${dot(t.fr)} ${dot(t.he)}`},
+{need:["he"],f:t=>dot(t.he)},
+{need:["erk"],f:t=>`Ich habe lange gebraucht, um zu merken, ${t.erk}.`},
+{need:["ko","ba"],f:t=>`Mein Kopf sagte „${t.ko}“. Mein Bauch sagte „${t.ba}“. Heute hör ich auf meinen Bauch.`}
+];
+const CTA=[
+["Speichern","Speicher dir das für die Tage, an denen du es brauchst."],
+["Wiedererkennen","Erkennst du dich wieder? Dann bist du damit nicht allein."],
+["An jemanden denken","Kennst du jemanden, dem es gerade so geht? Schick ihr das."],
+["Selbsthilfekoffer","Wenn du dir so Tage leichter machen willst, mein Selbsthilfekoffer ist um 0 € für dich da. Link in der Bio."],
+["Kompass","Wenn du gerade nicht weißt, wie es weitergehen soll, hab ich dir meinen Kompass zurück zu dir gemacht. Da steht drin, was du tun kannst, wenn es dir jetzt nicht gut geht. Link in der Bio."],
+["Wort in die DM","Schreib mir ein Wort in die DM, und ich schick dir die Übung dazu."],
+["Spontantermin","Wenn du dir das mit mir gemeinsam anschauen willst, buch dir einen Spontantermin. Link in der Bio."]
+];
+const KW=["BURNOUT PRÄVENTION","SELBSTFÜRSORGE","HILFE ZUR SELBSTHILFE","HUMAN DESIGN","MENTALTRAINING","NEIN SAGEN LERNEN","NERVENSYSTEM","PROJEKTORIN","LEICHTIGKEIT","PERSÖNLICHKEITSENTWICKLUNG"];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let themen=load("hg2_themen",null)||JSON.parse(JSON.stringify(BASE));
+let vorrat=load("hg_vorrat",[]);
+let st={s:0,t:0,m:null,cta:0,kws:new Set([0,1,2]),hook:{m:"",u:""},sch:"",edit:-1};
+const has=(t,k)=>t[k]&&String(t[k]).trim();
+const clean=t=>{const o={};for(const k of F)o[k]=has(t,k)?String(t[k]).trim().replace(/[.]$/,""):"";["fr","he"].forEach(k=>{if(o[k])o[k]=dot(o[k])});if(o.sa)o.sa=dot(has(t,"sa")?t.sa.trim():"");return o};
+const passt=t=>M.map((m,i)=>({m,i})).filter(x=>x.m.need.every(k=>has(t,k)));
+const schluss=t=>SCH.filter(x=>x.need.every(k=>has(t,k))).map(x=>x.f(clean(t)));
+const txt=h=>h.u?`${h.m}\n\n${h.u}`:h.m;
+const persist=()=>save("hg2_themen",themen);
+
+function toast(x){const t=$("toast");t.textContent=x;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1400)}
+async function copy(x,msg){try{await navigator.clipboard.writeText(x);toast(msg||"Kopiert")}catch(e){toast("Bitte lang drücken und kopieren")}}
+
+function renderSaeulen(){$("saeulen").innerHTML=S.map((n,i)=>`<button class="chip" data-s="${i}" aria-pressed="${st.s===i}">${esc(n)}<small>${esc(SINFO[i])}</small></button>`).join("")}
+function renderThemen(){const l=themen.map((t,i)=>({t,i})).filter(x=>x.t.s===st.s);if(!l.some(x=>x.i===st.t))st.t=l.length?l[0].i:-1;
+  $("themen").innerHTML=l.map(x=>`<button class="chip" data-t="${x.i}" aria-pressed="${st.t===x.i}">${esc(x.t.titel)}</button>`).join("")||`<span class="note">Noch kein Thema in dieser Säule.</span>`;
+  $("bearb").style.display=st.t>=0?"":"none"}
+function renderMuster(){const t=themen[st.t];const l=t?passt(t):[];
+  $("muster").innerHTML=`<button class="chip" data-m="" aria-pressed="${st.m===null}">Überrasch mich</button>`+l.map(x=>`<button class="chip" data-m="${x.i}" aria-pressed="${st.m===x.i}">${esc(x.m.n)}</button>`).join("")}
+function renderAlts(){const t=themen[st.t];if(!t){$("alts").innerHTML="";$("schluss").innerHTML="";return}const c=clean(t);
+  $("alts").innerHTML=passt(t).map((x,k)=>{const h=x.m.f(c);return `<button class="alt" data-hi="${x.i}"><span>${k+1}</span><div>${esc(h.m)}${h.u?`<em>${esc(h.u)}</em>`:""}</div></button>`}).join("")||`<p class="note">Für dieses Thema fehlen noch Felder. Tipp auf Thema bearbeiten.</p>`;
+  const sl=schluss(t);if(!sl.includes(st.sch))st.sch=sl[0]||"";
+  $("schluss").innerHTML=sl.map((s,k)=>`<button class="alt" data-sc="${k}" aria-pressed="${s===st.sch}"><span>${s===st.sch?"✓":k+1}</span>${esc(s)}</button>`).join("")||`<p class="note">Noch keine Schluss Sätze. Trag beim Thema ein, was du heute weißt.</p>`}
+function makeHook(){const t=themen[st.t];if(!t){st.hook={m:"Leg zuerst ein Thema an.",u:""};return}
+  const l=passt(t);if(!l.length){st.hook={m:"Für dieses Thema fehlen noch Felder.",u:""};return}
+  const c=clean(t);let pick;
+  if(st.m===null){const o=l.filter(x=>x.m.f(c).m!==st.hook.m);const p=o.length?o:l;pick=p[Math.floor(Math.random()*p.length)]}else pick=l.find(x=>x.i===st.m)||l[0];
+  st.hook=pick.m.f(c)}
+function renderHero(){const t=themen[st.t];$("meta").textContent=S[st.s]+(t?" · "+t.titel:"");
+  const h=$("hook"),u=$("hsub");h.style.opacity=0;setTimeout(()=>{h.textContent=st.hook.m;u.textContent=st.hook.u;h.style.opacity=1},120);renderGeruest()}
+function renderCtas(){$("ctas").innerHTML=CTA.map((c,i)=>`<button class="chip" data-c="${i}" aria-pressed="${st.cta===i}">${esc(c[0])}</button>`).join("")}
+function renderKws(){$("kws").innerHTML=KW.map((k,i)=>`<button class="chip" data-k="${i}" aria-pressed="${st.kws.has(i)}">${esc(k)}</button>`).join("")}
+function renderGeruest(){const kws=[...st.kws].sort((a,b)=>a-b).slice(0,6).map(i=>KW[i]).join("\n");
+  $("geruest").value=`${txt(st.hook)}\n\n(Die Geschichte) Was ist genau passiert? Erzähl den Moment weiter, ganz konkret.\n\n(Wiedererkennen) Wie fühlt sich das an? So, dass die Leserin denkt, genau so ist es bei mir.\n\n(Was ich sehe) Woran es wirklich lag, in Alltagssprache.\n\n${st.sch||"(Schluss Satz) Was ich heute weiß."}\n\n(Was du mitnimmst) Ein Satz, eine Frage oder eine kleine Übung für heute.\n\n${CTA[st.cta][1]}\n\n${kws}`}
+function renderVorrat(){$("leer").style.display=vorrat.length?"none":"block";
+  $("vorrat").innerHTML=vorrat.map((v,i)=>`<li><div class="t">${esc(v.h).replace(/\n\n/g,"<br>")}<small>${esc(v.th)}${v.done?" · gepostet":""}</small></div><button class="mini" data-vc="${i}">Kopieren</button><button class="mini" data-vd="${i}">${v.done?"Offen":"Gepostet"}</button><button class="mini" data-vx="${i}" aria-label="Löschen">✕</button></li>`).join("")}
+function all(){renderSaeulen();renderThemen();renderMuster();makeHook();renderAlts();renderHero()}
+
+function fillForm(t){$("f_s").value=t?t.s:st.s;F.forEach(k=>$("f_"+k).value=t&&t[k]?t[k]:"")}
+function formMode(i){st.edit=i;$("formTitel").textContent=i>=0?"Thema bearbeiten":"Neues Thema";$("add").textContent=i>=0?"Änderungen speichern":"Thema speichern";
+  $("abbr").style.display=i>=0?"":"none";$("del").style.display=i>=0?"":"none";fillForm(i>=0?themen[i]:null)}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.s!==undefined){st.s=+d.s;st.m=null;all()}
+  else if(d.t!==undefined){st.t=+d.t;st.m=null;renderThemen();renderMuster();makeHook();renderAlts();renderHero()}
+  else if(d.m!==undefined){st.m=d.m===""?null:+d.m;renderMuster();makeHook();renderHero()}
+  else if(d.hi!==undefined){st.m=+d.hi;st.hook=M[+d.hi].f(clean(themen[st.t]));renderMuster();renderHero();window.scrollTo({top:0,behavior:"smooth"})}
+  else if(d.sc!==undefined){st.sch=schluss(themen[st.t])[+d.sc];renderAlts();renderGeruest();toast("Im Gerüst")}
+  else if(d.c!==undefined){st.cta=+d.c;renderCtas();renderGeruest()}
+  else if(d.k!==undefined){const k=+d.k;st.kws.has(k)?st.kws.delete(k):st.kws.add(k);renderKws();renderGeruest()}
+  else if(d.vc!==undefined)copy(vorrat[+d.vc].h);
+  else if(d.vd!==undefined){vorrat[+d.vd].done=!vorrat[+d.vd].done;save("hg_vorrat",vorrat);renderVorrat()}
+  else if(d.vx!==undefined){vorrat.splice(+d.vx,1);save("hg_vorrat",vorrat);renderVorrat()}
+});
+$("neu").onclick=()=>{st.m=null;renderMuster();makeHook();renderHero()};
+$("kopie").onclick=()=>copy(txt(st.hook));
+$("kopieG").onclick=()=>copy($("geruest").value,"Gerüst kopiert");
+$("merken").onclick=()=>{const t=themen[st.t];if(!t)return;const h=txt(st.hook);if(vorrat.some(v=>v.h===h)){toast("Ist schon im Vorrat");return}
+  vorrat.unshift({h,th:S[st.s]+" · "+t.titel,done:false});save("hg_vorrat",vorrat);renderVorrat();toast("Im Vorrat")};
+$("bearb").onclick=()=>{formMode(st.t);$("formTitel").scrollIntoView({behavior:"smooth"})};
+$("neuT").onclick=()=>{formMode(-1);$("formTitel").scrollIntoView({behavior:"smooth"})};
+$("abbr").onclick=()=>formMode(-1);
+$("del").onclick=()=>{if(st.edit<0)return;if(b_del!==st.edit){b_del=st.edit;toast("Nochmal tippen zum Löschen");return}
+  themen.splice(st.edit,1);persist();b_del=-1;formMode(-1);st.t=-1;all();toast("Thema gelöscht")};
+let b_del=-1;
+$("f_s").innerHTML=S.map((n,i)=>`<option value="${i}">${esc(n)}</option>`).join("");
+$("add").onclick=()=>{const t={s:+$("f_s").value};F.forEach(k=>{const v=$("f_"+k).value.trim();if(v)t[k]=v});
+  if(!t.titel){toast("Bitte ein Thema eintragen");return}if(!passt(t).length){toast("Bitte noch ein Feld für einen Hook ausfüllen");return}
+  if(st.edit>=0){themen[st.edit]=t;st.t=st.edit}else{themen.push(t);st.t=themen.length-1}
+  persist();st.s=t.s;st.m=null;formMode(-1);all();window.scrollTo({top:0,behavior:"smooth"});toast("Thema gespeichert")};
+
+renderCtas();renderKws();renderVorrat();formMode(-1);all();
+}
+</script>
+</body>
+</html>
